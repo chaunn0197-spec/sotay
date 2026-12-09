@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ Tay Công Việc — Quản Lý 4 Ca Làm Việc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              <path d="M8 7h8" />
+              <path d="M8 11h6" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Sổ Tay Công Việc</span>
+            <span class="brand-subtitle">4 Ca • Ngày / Tuần / Tháng / Năm</span>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Đóng menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Live Shift Indicator -->
+      <div class="live-shift-card" id="liveShiftCard">
+        <div class="live-shift-top">
+          <span class="live-dot"></span>
+          <span class="live-clock" id="liveClock">--:--</span>
+        </div>
+        <div class="live-shift-name" id="liveShiftName">Đang tải ca hiện tại...</div>
+        <div class="live-shift-range" id="liveShiftRange">--:-- – --:--</div>
+      </div>
+
+      <!-- Main Navigation -->
+      <nav class="nav-section" aria-label="Điều hướng chính">
+        <div class="nav-label">Lập kế hoạch & Theo dõi</div>
+        <button class="nav-item active" data-tab="planner" data-view="day">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+          <span>Theo Ngày (4 Ca)</span>
+          <span class="nav-badge" id="navTodayCount">0</span>
+        </button>
+        <button class="nav-item" data-tab="planner" data-view="week">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg>
+          <span>Theo Tuần</span>
+        </button>
+        <button class="nav-item" data-tab="planner" data-view="month">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Theo Tháng</span>
+        </button>
+        <button class="nav-item" data-tab="planner" data-view="year">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
+          <span>Theo Năm</span>
+        </button>
+        <button class="nav-item" data-tab="planner" data-view="list">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          <span>Danh sách công việc</span>
+        </button>
+
+        <div class="nav-label">Phân tích & Sổ ghi chép</div>
+        <button class="nav-item" data-tab="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Dashboard Thống kê</span>
+        </button>
+        <button class="nav-item" data-tab="notes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+          <span>Sổ Ghi Chú</span>
+          <span class="nav-badge" id="navNotesCount">0</span>
+        </button>
+        <button class="nav-item" data-tab="templates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+          <span>Kho Việc Mẫu</span>
+          <span class="nav-badge" id="navTemplatesCount">0</span>
+        </button>
+      </nav>
+
+      <!-- Shift Legend Quick Access -->
+      <div class="sidebar-shifts">
+        <div class="sidebar-shifts-head">
+          <span>4 Ca Làm Việc</span>
+          <button class="text-link" id="openShiftSettingsBtn" title="Tùy chỉnh giờ 4 ca làm việc">Tùy chỉnh</button>
+        </div>
+        <div class="sidebar-shifts-list" id="sidebarShiftsList"></div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button class="sidebar-action-btn" id="openDataSettingsBtn" title="Sao lưu & cài đặt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>Cài đặt & Dữ liệu</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển giao diện Sáng / Tối">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-container">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Mở menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="period-controls" id="periodControls">
+            <div class="btn-group">
+              <button class="btn btn-ghost btn-sm" id="prevPeriodBtn" title="Khoảng trước">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button class="btn btn-ghost btn-sm" id="todayBtn">Hôm nay</button>
+              <button class="btn btn-ghost btn-sm" id="nextPeriodBtn" title="Khoảng tiếp">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="period-title-wrap">
+              <h1 class="period-title" id="periodTitle">Hôm nay</h1>
+              <input type="date" class="hidden-date-picker" id="jumpDateInput" title="Chọn ngày nhanh" />
+            </div>
+          </div>
+          <div class="section-heading hidden" id="sectionHeading">
+            <h1 class="period-title" id="sectionTitle">Dashboard Thống kê</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="segmented-control" id="viewSwitcher" role="tablist">
+            <button class="seg-btn active" data-view="day">Ngày</button>
+            <button class="seg-btn" data-view="week">Tuần</button>
+            <button class="seg-btn" data-view="month">Tháng</button>
+            <button class="seg-btn" data-view="year">Năm</button>
+            <button class="seg-btn" data-view="list">Danh sách</button>
+          </div>
+
+          <button class="btn btn-primary" id="newTaskBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Thêm việc</span>
+          </button>
+          <button class="btn btn-secondary hidden" id="newNoteBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Ghi chú mới</span>
+          </button>
+          <button class="btn btn-primary hidden" id="newTemplateBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Thêm việc mẫu</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Filter Bar (shown in planner views) -->
+      <section class="filter-bar" id="filterBar" aria-label="Bộ lọc công việc">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="filterSearch" placeholder="Tìm công việc, mô tả, thẻ... (nhấn /)" autocomplete="off" />
+        </div>
+
+        <div class="filter-selects">
+          <select id="filterShift" aria-label="Lọc theo ca làm việc">
+            <option value="all">Tất cả 4 ca</option>
+          </select>
+
+          <select id="filterStatus" aria-label="Lọc theo trạng thái">
+            <option value="all">Mọi trạng thái</option>
+            <option value="todo">Chưa làm</option>
+            <option value="in_progress">Đang làm</option>
+            <option value="done">Hoàn thành</option>
+            <option value="paused">Tạm hoãn</option>
+          </select>
+
+          <select id="filterPriority" aria-label="Lọc theo mức ưu tiên">
+            <option value="all">Mọi ưu tiên</option>
+            <option value="high">Ưu tiên cao</option>
+            <option value="medium">Trung bình</option>
+            <option value="low">Thấp</option>
+          </select>
+
+          <select id="filterCategory" aria-label="Lọc theo danh mục">
+            <option value="all">Mọi danh mục</option>
+            <option value="Công việc chính">Công việc chính</option>
+            <option value="Dự án">Dự án</option>
+            <option value="Họp & Trao đổi">Họp & Trao đổi</option>
+            <option value="Học tập">Học tập</option>
+            <option value="Cá nhân">Cá nhân</option>
+            <option value="Khác">Khác</option>
+          </select>
+
+          <button class="btn btn-ghost btn-sm hidden" id="clearFiltersBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <span>Xóa lọc</span>
+          </button>
+        </div>
+
+        <div class="filter-meta" id="filterMeta"></div>
+      </section>
+
+      <!-- Main Dynamic Content -->
+      <main class="workspace-content" id="workspaceContent">
+        <!-- Rendered dynamically by views.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Task -->
+  <div class="modal-overlay hidden" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="taskModalTitle">Thêm công việc mới</h2>
+        <button class="icon-btn" data-close-modal="taskModal" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="taskForm" class="modal-body">
+        <input type="hidden" id="taskId" />
+        <input type="hidden" id="taskRecurrenceGroupId" />
+
+        <!-- Quick-Pick Task Templates -->
+        <div class="quick-template-box" id="quickTemplateBox">
+          <div class="quick-template-head">
+            <span class="quick-template-label">Chọn nhanh từ Kho Việc Mẫu</span>
+            <div class="quick-template-actions">
+              <input type="text" id="quickTemplateSearch" class="quick-template-search" placeholder="Lọc mẫu..." autocomplete="off" />
+              <button type="button" class="text-link" id="manageTemplatesFromModalBtn">Quản lý mẫu</button>
+            </div>
+          </div>
+          <div class="quick-template-chips" id="quickTemplateChips"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="taskTitle">Tên công việc <span class="req">*</span></label>
+          <input type="text" id="taskTitle" required placeholder="VD: Hoàn thiện báo cáo doanh thu tuần..." />
+        </div>
+
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label for="taskDate">Ngày thực hiện <span class="req">*</span></label>
+            <input type="date" id="taskDate" required />
+          </div>
+          <div class="form-group">
+            <label for="taskShift">Ca làm việc <span class="req">*</span></label>
+            <select id="taskShift" required></select>
+          </div>
+          <div class="form-group">
+            <label for="taskRepeat">Lặp lại</label>
+            <select id="taskRepeat">
+              <option value="none">Không lặp lại</option>
+              <option value="daily">Hàng ngày</option>
+              <option value="weekly">Hàng tuần</option>
+              <option value="monthly">Hàng tháng</option>
+              <option value="custom">Tùy chỉnh...</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Recurrence Options Panel -->
+        <div class="repeat-options-box hidden" id="repeatOptionsBox">
+          <div class="repeat-custom-row hidden" id="repeatCustomSection">
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label for="repeatInterval">Khoảng cách lặp</label>
+                <div class="inline-pair">
+                  <span class="inline-prefix">Mỗi</span>
+                  <input type="number" id="repeatInterval" min="1" max="30" value="1" />
+                  <select id="repeatCustomUnit">
+                    <option value="day">Ngày</option>
+                    <option value="week" selected>Tuần</option>
+                    <option value="month">Tháng</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" id="repeatWeekdaysGroup">
+                <label>Lặp vào các thứ</label>
+                <div class="weekday-chips" id="repeatWeekdays">
+                  <label class="weekday-chip"><input type="checkbox" value="1" /><span>T2</span></label>
+                  <label class="weekday-chip"><input type="checkbox" value="2" /><span>T3</span></label>
+                  <label class="weekday-chip"><input type="checkbox" value="3" /><span>T4</span></label>
+                  <label class="weekday-chip"><input type="checkbox" value="4" /><span>T5</span></label>
+                  <label class="weekday-chip"><input type="checkbox" value="5" /><span>T6</span></label>
+                  <label class="weekday-chip"><input type="checkbox" value="6" /><span>T7</span></label>
+                  <label class="weekday-chip"><input type="checkbox" value="0" /><span>CN</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="repeatEndType">Kết thúc lặp</label>
+              <select id="repeatEndType">
+                <option value="count">Sau số lần lặp</option>
+                <option value="until">Đến hết ngày</option>
+              </select>
+            </div>
+            <div class="form-group" id="repeatCountGroup">
+              <label for="repeatCount">Tổng số lần tạo (tối đa 60)</label>
+              <input type="number" id="repeatCount" min="2" max="60" value="5" />
+            </div>
+            <div class="form-group hidden" id="repeatUntilGroup">
+              <label for="repeatUntil">Lặp đến ngày</label>
+              <input type="date" id="repeatUntil" />
+            </div>
+          </div>
+
+          <div class="repeat-preview" id="repeatPreviewText"></div>
+        </div>
+
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label for="taskStatus">Trạng thái</label>
+            <select id="taskStatus">
+              <option value="todo">Chưa làm</option>
+              <option value="in_progress">Đang làm</option>
+              <option value="done">Hoàn thành</option>
+              <option value="paused">Tạm hoãn</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskPriority">Mức ưu tiên</label>
+            <select id="taskPriority">
+              <option value="high">Cao</option>
+              <option value="medium" selected>Trung bình</option>
+              <option value="low">Thấp</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskHours">Thời lượng (giờ)</label>
+            <input type="number" id="taskHours" min="0.25" max="16" step="0.25" value="1" />
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="taskCategory">Danh mục</label>
+            <select id="taskCategory">
+              <option value="Công việc chính">Công việc chính</option>
+              <option value="Dự án">Dự án</option>
+              <option value="Họp & Trao đổi">Họp & Trao đổi</option>
+              <option value="Học tập">Học tập</option>
+              <option value="Cá nhân">Cá nhân</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskTags">Thẻ (cách nhau bằng dấu phẩy)</label>
+            <input type="text" id="taskTags" placeholder="VD: khẩn, khách hàng, quý 4" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="taskDescription">Mô tả / Ghi chú chi tiết</label>
+          <textarea id="taskDescription" rows="3" placeholder="Ghi lại các đầu mục nhỏ, kết quả cần đạt hoặc lưu ý..."></textarea>
+        </div>
+
+        <label class="checkbox-inline" id="saveAsTemplateWrap">
+          <input type="checkbox" id="saveAsTemplateCheck" />
+          <span>Lưu công việc này vào <strong>Kho Việc Mẫu</strong> để chọn nhanh lần sau</span>
+        </label>
+
+        <div class="modal-footer">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-danger-ghost hidden" id="deleteTaskInModalBtn">Xóa việc này</button>
+            <button type="button" class="btn btn-danger-ghost hidden" id="deleteSeriesInModalBtn">Xóa cả chuỗi lặp</button>
+          </div>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-ghost" data-close-modal="taskModal">Hủy</button>
+            <button type="submit" class="btn btn-primary" id="saveTaskSubmitBtn">Lưu công việc</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Task Template -->
+  <div class="modal-overlay hidden" id="templateModal" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="templateModalTitle">Thêm việc mẫu chọn nhanh</h2>
+          <p class="modal-subtitle">Các công việc hay làm sẽ xuất hiện sẵn trong hộp thoại Thêm việc để bạn chọn chỉ với 1 bấm.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="templateModal" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="templateForm" class="modal-body">
+        <input type="hidden" id="templateId" />
+        <div class="form-group">
+          <label for="templateTitle">Tên công việc mẫu <span class="req">*</span></label>
+          <input type="text" id="templateTitle" required placeholder="VD: Kiểm tra email & phản hồi khách hàng" />
+        </div>
+
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label for="templateShift">Ca mặc định</label>
+            <select id="templateShift"></select>
+          </div>
+          <div class="form-group">
+            <label for="templatePriority">Ưu tiên</label>
+            <select id="templatePriority">
+              <option value="high">Cao</option>
+              <option value="medium" selected>Trung bình</option>
+              <option value="low">Thấp</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="templateHours">Thời lượng (giờ)</label>
+            <input type="number" id="templateHours" min="0.25" max="16" step="0.25" value="1" />
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="templateCategory">Danh mục</label>
+            <select id="templateCategory">
+              <option value="Công việc chính">Công việc chính</option>
+              <option value="Dự án">Dự án</option>
+              <option value="Họp & Trao đổi">Họp & Trao đổi</option>
+              <option value="Học tập">Học tập</option>
+              <option value="Cá nhân">Cá nhân</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="templateDefaultRepeat">Gợi ý lặp mặc định</label>
+            <select id="templateDefaultRepeat">
+              <option value="none">Không lặp</option>
+              <option value="daily">Hàng ngày</option>
+              <option value="weekly">Hàng tuần</option>
+              <option value="monthly">Hàng tháng</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="templateTags">Thẻ (cách nhau bằng dấu phẩy)</label>
+          <input type="text" id="templateTags" placeholder="VD: định kỳ, báo cáo" />
+        </div>
+
+        <div class="form-group">
+          <label for="templateDescription">Mô tả mặc định</label>
+          <textarea id="templateDescription" rows="3" placeholder="Các đầu mục kiểm tra hoặc ghi chú mặc định..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger-ghost hidden" id="deleteTemplateInModalBtn">Xóa mẫu này</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-ghost" data-close-modal="templateModal">Hủy</button>
+            <button type="submit" class="btn btn-primary">Lưu việc mẫu</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Note -->
+  <div class="modal-overlay hidden" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="noteModalTitle">Ghi chú mới</h2>
+        <button class="icon-btn" data-close-modal="noteModal" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="noteForm" class="modal-body">
+        <input type="hidden" id="noteId" />
+        <div class="form-group">
+          <label for="noteTitle">Tiêu đề ghi chú <span class="req">*</span></label>
+          <input type="text" id="noteTitle" required placeholder="VD: Biên bản họp sáng, Ý tưởng cải tiến..." />
+        </div>
+
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label for="noteDate">Gắn với ngày (tùy chọn)</label>
+            <input type="date" id="noteDate" />
+          </div>
+          <div class="form-group">
+            <label for="noteShift">Gắn với ca (tùy chọn)</label>
+            <select id="noteShift">
+              <option value="">Cả ngày / Chung</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="noteColor">Màu giấy ghi chú</label>
+            <select id="noteColor">
+              <option value="paper">Trắng giấy</option>
+              <option value="amber">Vàng ấm</option>
+              <option value="sage">Xanh lá dịu</option>
+              <option value="sky">Xanh lam nhạt</option>
+              <option value="rose">Hồng phấn</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-with-tools">
+            <label for="noteContent">Nội dung</label>
+            <div class="editor-tools">
+              <button type="button" class="chip-btn" data-insert="- [ ] ">+ Checklist</button>
+              <button type="button" class="chip-btn" data-insert="• ">+ Gạch đầu dòng</button>
+              <button type="button" class="chip-btn" id="insertTimestampBtn">+ Giờ hiện tại</button>
+            </div>
+          </div>
+          <textarea id="noteContent" rows="8" placeholder="Viết ghi chú của bạn... Mẹo: dùng '- [ ] Việc cần nhớ' để tạo danh sách tích chọn nhanh!"></textarea>
+        </div>
+
+        <div class="form-row two-col align-center">
+          <div class="form-group">
+            <label for="noteTags">Thẻ phân loại</label>
+            <input type="text" id="noteTags" placeholder="VD: họp, ý tưởng, tổng kết" />
+          </div>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="notePinned" />
+            <span>Ghim ghi chú này lên đầu</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger-ghost hidden" id="deleteNoteInModalBtn">Xóa ghi chú</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-ghost" data-close-modal="noteModal">Hủy</button>
+            <button type="submit" class="btn btn-primary">Lưu ghi chú</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Customize 4 Shifts -->
+  <div class="modal-overlay hidden" id="shiftSettingsModal" role="dialog" aria-modal="true" aria-labelledby="shiftSettingsTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="shiftSettingsTitle">Tùy chỉnh 4 Ca Làm Việc</h2>
+          <p class="modal-subtitle">Thay đổi tên, khung giờ (hỗ trợ cả ca đêm qua 00:00) và màu đại diện cho từng ca.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="shiftSettingsModal" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="shiftSettingsForm" class="modal-body">
+        <div class="shift-config-list" id="shiftConfigList"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="resetDefaultShiftsBtn">Khôi phục mặc định</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-ghost" data-close-modal="shiftSettingsModal">Hủy</button>
+            <button type="submit" class="btn btn-primary">Lưu cấu hình 4 ca</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Data & Settings -->
+  <div class="modal-overlay hidden" id="dataSettingsModal" role="dialog" aria-modal="true" aria-labelledby="dataSettingsTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="dataSettingsTitle">Cài đặt & Quản lý Dữ liệu</h2>
+        <button class="icon-btn" data-close-modal="dataSettingsModal" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body settings-stack">
+        <div class="setting-card">
+          <div>
+            <h3>Sao lưu & Khôi phục (JSON)</h3>
+            <p>Dữ liệu được lưu tự động trên trình duyệt này. Xuất file JSON để sao lưu hoặc chuyển sang máy khác.</p>
+          </div>
+          <div class="setting-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="exportJsonBtn">Xuất file JSON</button>
+            <label class="btn btn-ghost btn-sm file-upload-btn">
+              Nhập file JSON
+              <input type="file" id="importJsonInput" accept=".json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-card">
+          <div>
+            <h3>Dữ liệu mẫu & Khởi tạo mới</h3>
+            <p>Bạn có thể nạp lại dữ liệu mẫu để trải nghiệm hoặc xóa sạch toàn bộ để bắt đầu cuốn sổ tay của riêng bạn.</p>
+          </div>
+          <div class="setting-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="loadSampleDataBtn">Nạp lại dữ liệu mẫu</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="clearAllDataBtn">Xóa toàn bộ dữ liệu</button>
+          </div>
+        </div>
+
+        <div class="setting-card shortcuts-card">
+          <div>
+            <h3>Phím tắt nhanh</h3>
+            <div class="shortcut-grid">
+              <div><kbd>N</kbd> Thêm công việc mới</div>
+              <div><kbd>/</kbd> Tìm kiếm nhanh</div>
+              <div><kbd>1</kbd>–<kbd>4</kbd> Chuyển Ngày / Tuần / Tháng / Năm</div>
+              <div><kbd>D</kbd> Mở Dashboard</div>
+              <div><kbd>G</kbd> Mở Sổ Ghi Chú</div>
+              <div><kbd>Esc</kbd> Đóng cửa sổ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- App Scripts (classic order so it works both via file:// and http://) -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
